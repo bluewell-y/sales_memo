@@ -1,0 +1,23 @@
+<h1>顧客登録</h1>
+
+<% if @customer.errors.any? %>
+  <ul>
+    <% @customer.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @customer do |f| %>
+  <div>
+    <%= f.label :name, "会社名"  %>
+    <%= f.text_field :name %>
+  </div>
+  <div>
+    <%= f.label :contact_name, "担当者名" %>
+    <%= f.text_field :contact_name %>
+  </div>
+  <%= f.submit "登録する" %>
+<% end %>
+
+<%= link_to "一覧に戻る", customers_path %>
