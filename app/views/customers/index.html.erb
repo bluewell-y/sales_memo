@@ -1,0 +1,11 @@
+<h1>顧客一覧</h1>
+
+<% if @customers.empty? %>
+  <p>顧客が登録されていません。</p>
+<% else %>
+  <ul>
+    <% @customers.each do |customer|%>
+      <li><%= customer.name %> (担当：<%= customer.contact_name%>)</li>
+    <% end %>
+  </ul>
+<% end %>
