@@ -4,6 +4,11 @@ class CustomersController < ApplicationController
     @customers = current_user.customers.order(created_at: :desc)
   end
 
+  def show
+    @customer = current_user.customers.find(params[:id])
+    @meetings = @customer.meetings.order(met_on: :desc)
+  end
+  
   def new
     @customer = current_user.customers.build
   end

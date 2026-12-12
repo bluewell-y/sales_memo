@@ -8,5 +8,5 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "customers#index"
-  resources :customers, only: %i[index new create]
+  resources :customers, only: %i[index show new create]
 end

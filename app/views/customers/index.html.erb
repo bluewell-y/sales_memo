@@ -6,7 +6,7 @@
 <% else %>
   <ul>
     <% @customers.each do |customer|%>
-      <li><%= customer.name %> (担当：<%= customer.contact_name%>)</li>
+      <li><%= link_to customer.name, customer_path(customer) %>（担当：<%= customer.contact_name %>）</li>
     <% end %>
   </ul>
 <% end %>
