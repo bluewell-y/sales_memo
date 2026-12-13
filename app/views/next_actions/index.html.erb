@@ -10,6 +10,7 @@
         <th>期限</th>
         <th>次の行動</th>
         <th>顧客</th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
@@ -18,6 +19,7 @@
           <td><%= meeting.next_action_due_on %></td>
           <td><%= meeting.next_action %></td>
           <td><%= link_to meeting.customer.name, customer_path(meeting.customer) %></td>
+          <td><%= button_to "完了", complete_customer_meeting_path(meeting.customer, meeting), method: :patch %></td>
         </tr>
       <% end %>
     </tbody>

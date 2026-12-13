@@ -15,6 +15,12 @@ class MeetingsController < ApplicationController
     end
   end
 
+  def complete
+    @meeting = @customer.meetings.find(params[:id])
+    @meeting.update(next_action_done: true)
+    redirect_to root_path, notice: "「#{@meeting.next_action}を完了にしました。"
+  end
+
   private
 
   def set_customer

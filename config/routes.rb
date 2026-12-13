@@ -9,6 +9,8 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "next_actions#index"
   resources :customers, only: %i[index show new create] do
-    resources :meetings, only: %i[new create]
+    resources :meetings, only: %i[new create] do
+      patch :complete, on: :member
+    end
   end
 end
