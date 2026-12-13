@@ -12,6 +12,10 @@
 
   <body>
     <% if user_signed_in? %>
+      <nav>
+        <%= link_to "次の行動", root_path %>
+        <%= link_to "顧客一覧", customers_path %>
+      </nav>
       <%=button_to "ログアウト", destroy_user_session_path, method: :delete %>
     <% end %>
 
