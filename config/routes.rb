@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Defines the root path route ("/")
-  root "customers#index"
+  root "next_actions#index"
   resources :customers, only: %i[index show new create] do
     resources :meetings, only: %i[new create]
   end

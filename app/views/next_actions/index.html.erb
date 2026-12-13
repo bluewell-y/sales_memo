@@ -1,0 +1,25 @@
+<h1>次の行動</h1>
+<%= link_to "顧客一覧", customers_path %>
+
+<% if @meetings.empty? %>
+  <p>未完了の行動はありません。</p>
+<% else %>
+  <table>
+    <thead>
+      <tr>
+        <th>期限</th>
+        <th>次の行動</th>
+        <th>顧客</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @meetings.each do |meeting| %>
+        <tr>
+          <td><%= meeting.next_action_due_on %></td>
+          <td><%= meeting.next_action %></td>
+          <td><%= link_to meeting.customer.name, customer_path(meeting.customer) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
