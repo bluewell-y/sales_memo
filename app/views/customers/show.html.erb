@@ -2,6 +2,7 @@
 <p>担当：<%= @customer.contact_name %></p>
 
 <h2>訪問履歴</h2>
+<%= link_to "商談メモを追加", new_customer_meeting_path(@customer) %>
 
 <% if @meetings.empty? %>
   <p>商談メモがありません。</p>

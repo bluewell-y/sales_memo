@@ -1,0 +1,27 @@
+class MeetingsController < ApplicationController
+  before_action :authenticate_user!
+  before_action :set_customer
+
+  def new
+    @meeting = @customer.meetings.build(met_on: Date.current)
+  end
+
+  def create
+    @meeting = @customer.meetings.build(meeting_params)
+    if @meeting.save
+      redirect_to customer_path(@customer), notice: "商談メモを登録しました。"
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def set_customer
+    @customer = current_user.customers.find(params[:customer_id])
+  end
+
+  def meeting_params
+    params.require(:meeting).permit(:met_on, :raw_memo, :issue, :proposal, :next_action, :next_action_due_on)
+  end
+end
