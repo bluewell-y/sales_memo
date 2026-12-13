@@ -1,0 +1,14 @@
+<h1>商談メモ</h1>
+
+<section>
+  <h2>次の行動</h2>
+  <p>未完了：<%= @open_count %>件（うち期限切れ：<%= @overdue_count %>件）</p>
+  <%= link_to "次の行動を見る", next_actions_path %>
+</section>
+
+<section>
+  <h2>顧客</h2>
+  <p>登録数：<%= @customer_count %>社</p>
+  <%= link_to "顧客一覧を見る", customers_path %>
+</section>
+
