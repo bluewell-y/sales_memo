@@ -8,7 +8,7 @@
   </ul>
 <% end %>
 
-<%= form_with model: [@customer, @meeting] do |f| %>
+<%= form_with model: [@customer, @meeting], data: {turbo: false}, authenticity_token: form_authenticity_token do |f| %>
   <div>
     <%= f.label :met_on, "訪問日" %>
     <%= f.date_field :met_on %>
@@ -17,6 +17,7 @@
     <%= f.label :raw_memo, "メモ" %>
     <%= f.text_area :raw_memo, rows: 5 %>
   </div>
+  <%= f.submit "AIで整理", formaction: organize_customer_meetings_path(@customer) %>
   <div>
     <%= f.label :issue, "困りごと" %>
     <%= f.text_area :issue, rows: 3 %>

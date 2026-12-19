@@ -15,6 +15,17 @@ class MeetingsController < ApplicationController
     end
   end
 
+  def organize
+    @meeting = @customer.meetings.build(meeting_params)
+    if @meeting.raw_memo.blank?
+      @meeting.errors.add(:base, "メモを入力してから「AIで整理」を押してください。")
+    else
+      result = MemoOrganizer.new(@meeting.raw_memo).call
+      @meeting.assign_attributes(result)
+    end
+    render :new
+  end
+
   def complete
     @meeting = @customer.meetings.find(params[:id])
     @meeting.update(next_action_done: true)
