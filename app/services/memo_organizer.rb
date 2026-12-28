@@ -2,6 +2,8 @@ require "net/http"
 require "json"
 
 class MemoOrganizer
+  class Error < StandardError; end
+
   MODEL = "gemini-3.1-flash-lite"
   ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/#{MODEL}:generateContent"
 
@@ -11,6 +13,11 @@ class MemoOrganizer
 
   def call
     response = post_to_gemini
+    unless response.is_a?(Net::HTTPSuccess)
+      Rails.logger.error("Gemini API error: #{response.code} #{response.body}")
+      raise Error, "AIで整理できませんでした（エラーコード：#{response.code}}）。時間をおいてもう一度お試しください。"
+    end
+
     body = JSON.parse(response.body)
     text = body.dig("candidates", 0, "content", "parts", 0, "text")
     result = JSON.parse(text)
@@ -21,6 +28,10 @@ class MemoOrganizer
       next_action: result["next_action"],
       next_action_due_on: parse_date(result["next_action_due_on"])
     }
+  rescue Net::OpenTimeout, Net::ReadTimeout, SocketError
+    raise Error, "AIに接続できませんでした。時間をおいてもう一度お試しください。"
+  rescue JSON::ParserError, TypeError
+    raise Error, "AIの返事を読み取れませんでした。もう一度お試しください。"
   end
 
   private_class_method

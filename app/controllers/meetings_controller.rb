@@ -20,8 +20,12 @@ class MeetingsController < ApplicationController
     if @meeting.raw_memo.blank?
       @meeting.errors.add(:base, "メモを入力してから「AIで整理」を押してください。")
     else
-      result = MemoOrganizer.new(@meeting.raw_memo).call
-      @meeting.assign_attributes(result)
+      begin
+        result = MemoOrganizer.new(@meeting.raw_memo).call
+        @meeting.assign_attributes(result)
+      rescue MemoOrganizer::Error => e
+        @meeting.errors.add(:base, e.message)
+      end
     end
     render :new
   end
