@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   root "home#index"
   resources :next_actions, only: %i[index]
     resources :customers, only: %i[index show new create] do
-      resources :meetings, only: %i[index show new create] do
+      resources :meetings, only: %i[new create] do
         post :organize, on: :collection
         patch :complete, on: :member
       end
